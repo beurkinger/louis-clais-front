@@ -94,14 +94,14 @@
 		<div class="flex items-center border-t text-sm">
 			<div class="flex items-center">
 				<button
-					class="cursor-pointer from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
+					class="cursor-pointer px-3.5 py-3 hover:bg-green-50"
 					type="button"
 					onclick={handleClickPrev}
 				>
 					<IconArrowLeft />
 				</button>
 				<button
-					class="cursor-pointer border-r from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
+					class="cursor-pointer border-r px-3.5 py-3 hover:bg-green-50"
 					type="button"
 					onclick={handleClickNext}
 				>
@@ -117,7 +117,7 @@
 				<!-- External image URL, so resolve() doesn't apply -->
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
-					class="ml-auto border-l from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
+					class="ml-auto border-l px-3.5 py-3 hover:bg-green-50"
 					href={selectedImage['original']}
 					target="_blank"
 				>

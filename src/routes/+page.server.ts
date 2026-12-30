@@ -14,7 +14,7 @@ const client = createClient({
 
 const { projectId, dataset } = client.config();
 
-const NUM_POSTS_PER_PAGE = 6;
+const NUM_POSTS_PER_PAGE = 1;
 
 const POST_FILTER = `[_type == "post" && defined(slug.current)]`;
 

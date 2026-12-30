@@ -27,8 +27,8 @@
 								<a
 									class="border-r border-black px-3.5 py-2 last:border-r-0
 										{n === data.nav.pageId
-										? 'bg-black text-white'
-										: 'from-green-100 to-white to-65% hover:bg-radial hover:text-black'}"
+										? 'bg-green-50 '
+										: 'hover:bg-green-50'}"
 									href={resolve(`?p=${n}`)}
 								>
 									{n + 1}
