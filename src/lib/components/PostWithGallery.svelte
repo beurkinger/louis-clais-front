@@ -35,7 +35,9 @@
 		withRatio: boolean
 	): Record<ImgRes, string | undefined> {
 		const imageBuilder =
-			projectId && dataset ? createImageUrlBuilder({ projectId, dataset }).image(source) : undefined;
+			projectId && dataset
+				? createImageUrlBuilder({ projectId, dataset }).image(source)
+				: undefined;
 		return Object.fromEntries(
 			Object.entries(IMG_RES).map(([res, { width, height }]) => {
 				let url: string | undefined;
@@ -68,10 +70,14 @@
 	<!-- svelte-ignore a11y_click_events_have_key_events -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div>
-		<div class="{multipleImgs ? 'relative aspect-4/3' : ''} p-2" onclick={handleClickNext}>
+		<div class="relative {multipleImgs ? 'aspect-4/3' : ''}" onclick={handleClickNext}>
 			{#each gallery || [] as imageUrls, i (imageUrls)}
 				{#if selectedImageIdx === i}
-					<picture class={multipleImgs ? 'absolute top-0 left-0 aspect-4/3 w-full' : ''} in:fade out:fade>
+					<picture
+						class={multipleImgs ? 'absolute top-0 left-0 aspect-4/3 w-full' : ''}
+						in:fade
+						out:fade
+					>
 						<source media="(max-width: 319px)" srcset={imageUrls['320-240']} />
 						<source media="(max-width: 639px)" srcset={imageUrls['640-480']} />
 						<source media="(max-width: 959px)" srcset={imageUrls['960-720']} />
@@ -88,15 +94,19 @@
 		<div class="flex items-center border-t text-sm">
 			<div class="flex items-center">
 				<button
-					class="cursor-pointer px-3.5 py-3 hover:bg-radial from-green-100 to-white to-65%"
+					class="cursor-pointer from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
 					type="button"
-					onclick={handleClickPrev}><IconArrowLeft /></button
+					onclick={handleClickPrev}
 				>
+					<IconArrowLeft />
+				</button>
 				<button
-					class="cursor-pointer border-r px-3.5 py-3 hover:bg-radial from-green-100 to-white to-65%"
+					class="cursor-pointer border-r from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
 					type="button"
-					onclick={handleClickNext}><IconArrowRight /></button
+					onclick={handleClickNext}
 				>
+					<IconArrowRight />
+				</button>
 			</div>
 			<div class="border-r px-4 py-2">
 				{selectedImageIdx + 1}
@@ -107,16 +117,18 @@
 				<!-- External image URL, so resolve() doesn't apply -->
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
-					class="ml-auto border-l px-3.5 py-3 hover:bg-radial from-green-100 to-white to-65%"
+					class="ml-auto border-l from-green-100 to-white to-65% px-3.5 py-3 hover:bg-radial"
 					href={selectedImage['original']}
-					target="_blank"><IconExpand /></a
+					target="_blank"
 				>
+					<IconExpand />
+				</a>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/if}
 		</div>
 	</div>
 	{#if post.body || post.title}
-		<div class="border-t p-6">
+		<div class="border-t p-5">
 			{#if post.title}
 				<h3 class="mb-2 text-xl font-bold">{post.title}</h3>
 			{/if}
