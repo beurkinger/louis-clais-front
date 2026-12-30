@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import type { Post } from '$lib/sanity.types';
+import type { Post } from '#lib/sanity.types.ts';
 import { error } from '@sveltejs/kit';
 import { createClient } from "@sanity/client";
-import { SANITY_PROJECT_ID } from '$env/static/private';
+import { SANITY_PROJECT_ID } from '$app/env/private';
 
 
 const client = createClient({

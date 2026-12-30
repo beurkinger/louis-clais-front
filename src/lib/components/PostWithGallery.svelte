@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
-	import type { Post } from '$lib/sanity.types';
-	import imageUrlBuilder from '@sanity/image-url';
+	import type { SanityImageSource } from '@sanity/image-url';
+	import type { Post } from '#lib/sanity.types.ts';
+	import { createImageUrlBuilder } from '@sanity/image-url';
 	import { PortableText } from '@portabletext/svelte';
 	import IconExpand from './IconExpand.svelte';
 	import { fade } from 'svelte/transition';
@@ -35,7 +35,7 @@
 		withRatio: boolean
 	): Record<ImgRes, string | undefined> {
 		const imageBuilder =
-			projectId && dataset ? imageUrlBuilder({ projectId, dataset }).image(source) : undefined;
+			projectId && dataset ? createImageUrlBuilder({ projectId, dataset }).image(source) : undefined;
 		return Object.fromEntries(
 			Object.entries(IMG_RES).map(([res, { width, height }]) => {
 				let url: string | undefined;
@@ -104,11 +104,14 @@
 				{gallery.length}
 			</div>
 			{#if selectedImage}
+				<!-- External image URL, so resolve() doesn't apply -->
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
 					class="ml-auto border-l px-3.5 py-3 hover:bg-radial from-green-100 to-white to-65%"
 					href={selectedImage['original']}
 					target="_blank"><IconExpand /></a
 				>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/if}
 		</div>
 	</div>

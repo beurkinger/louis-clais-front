@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import PostWithGallery from '$lib/components/PostWithGallery.svelte';
+	import PostWithGallery from '#lib/components/PostWithGallery.svelte';
+	import { resolve } from '$app/paths';
 
 	let { data }: PageProps = $props();
 </script>
@@ -28,8 +29,10 @@
 										{n === data.nav.pageId
 										? 'bg-black text-white'
 										: 'from-green-100 to-white to-65% hover:bg-radial hover:text-black'}"
-									href={`/?p=${n}`}>{n + 1}</a
+									href={resolve(`?p=${n}`)}
 								>
+									{n + 1}
+								</a>
 							{/each}
 							<!-- <div class="px-4 py-2 text-gray-400">2</div> -->
 						</div>
