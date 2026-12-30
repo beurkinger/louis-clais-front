@@ -1,1 +1,22 @@
 @import 'tailwindcss';
+
+/* Medium is the site's regular weight, so it is registered as 400. */
+@font-face {
+	font-family: 'Helvetica Web';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/Helvetica-Medium.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Helvetica Web';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/Helvetica-Bold.woff2') format('woff2');
+}
+
+@theme {
+	--font-sans: 'Helvetica Web', 'Helvetica', Helvetica, Arial, sans-serif;
+}
