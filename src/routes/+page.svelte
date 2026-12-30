@@ -22,20 +22,20 @@
 						{#each data.posts || [] as post (post._id)}
 							<PostWithGallery dataset={data.dataset} {post} projectId={data.projectId} />
 						{/each}
-						<div class="inline-flex items-center border bg-white">
-							{#each Array.from({ length: data.nav.numPages }, (_, i) => i) as n (n)}
-								<a
-									class="border-r border-black px-3.5 py-2 last:border-r-0
-										{n === data.nav.pageId
-										? 'bg-green-50 '
-										: 'hover:bg-green-50'}"
-									href={resolve(`?p=${n}`)}
-								>
-									{n + 1}
-								</a>
-							{/each}
-							<!-- <div class="px-4 py-2 text-gray-400">2</div> -->
-						</div>
+						{#if data.nav.numPages > 1}
+							<div class="inline-flex items-center border bg-white">
+								{#each Array.from({ length: data.nav.numPages }, (_, i) => i) as n (n)}
+									<a
+										class="border-r border-black px-3.5 py-2 last:border-r-0
+										{n === data.nav.pageId ? 'bg-green-50 ' : 'hover:bg-green-50'}"
+										href={resolve(`?p=${n}`)}
+									>
+										{n + 1}
+									</a>
+								{/each}
+								<!-- <div class="px-4 py-2 text-gray-400">2</div> -->
+							</div>
+						{/if}
 					</div>
 				</div>
 			</div>
