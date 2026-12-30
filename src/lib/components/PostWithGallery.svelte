@@ -69,7 +69,7 @@
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div>
 		<div class="{multipleImgs ? 'relative aspect-4/3' : ''} p-2" onclick={handleClickNext}>
-			{#each gallery || [] as imageUrls, i}
+			{#each gallery || [] as imageUrls, i (imageUrls)}
 				{#if selectedImageIdx === i}
 					<picture class={multipleImgs ? 'absolute top-0 left-0 aspect-4/3 w-full' : ''} in:fade out:fade>
 						<source media="(max-width: 319px)" srcset={imageUrls['320-240']} />
