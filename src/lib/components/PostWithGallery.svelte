@@ -92,16 +92,16 @@
 			{/each}
 		</div>
 		<div class="flex items-center border-t text-sm">
-			<div class="flex items-center">
+			<div class="flex items-center border-r">
 				<button
-					class="cursor-pointer px-3.5 py-3 hover:bg-green-50"
+					class="px-3.5 py-3 {multipleImgs ? 'cursor-pointer hover:bg-green-50' : 'cursor-not-allowed text-gray-400'}"
 					type="button"
 					onclick={handleClickPrev}
 				>
 					<IconArrowLeft />
 				</button>
 				<button
-					class="cursor-pointer border-r px-3.5 py-3 hover:bg-green-50"
+					class="px-3.5 py-3 {multipleImgs ? 'cursor-pointer hover:bg-green-50' : 'cursor-not-allowed text-gray-400'}"
 					type="button"
 					onclick={handleClickNext}
 				>
